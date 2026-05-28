@@ -13,7 +13,7 @@ from travel_langchain import TripAgents, Triptasks, TripCrew
 def main():
     # ---------- Title at top ----------
     st.markdown(
-        "<h1 style='text-align: center;'>🤖 AI Travel Planning Assistant</h1>",
+        "<h1 style='text-align: center;'>AI Travel Planning Assistant</h1>",
         unsafe_allow_html=True
     )
 
@@ -69,7 +69,7 @@ def main():
 
         budget = st.selectbox(
             "Budget Range",
-            ["2000-5000", "5000-10000", "10000-15000", "15000-20000","20000-30000","Luxury"]
+            ["2000-5000", "5000-10000", "10000-15000", "15000-20000", "20000-30000", "Luxury"]
         )
 
         st.write("")  # spacing
@@ -88,12 +88,12 @@ def main():
                 "visa_required": visa_required
             }
 
-            st.write("✅ Button clicked")
+            st.write("Button clicked")
             agents = TripAgents()
-            st.write("✅ TripAgents created")
+            st.write("TripAgents created")
             tasks = Triptasks()
 
-            with st.spinner("🤖 AI Agents are working on your perfect trip..."):
+            with st.spinner("AI Agents are working on your perfect trip..."):
                 try:
                     crew_output = TripCrew(
                         tasks=tasks,
@@ -101,10 +101,10 @@ def main():
                         inputs=inputs
                     ).run()
 
-                    city_selection = crew_output.get("city_selection", "❌ No city selection found.")
-                    city_research = crew_output.get("city_research", "❌ No city research found.")
-                    itinerary = crew_output.get("itinerary", "❌ No itinerary generated.")
-                    budget_breakdown = crew_output.get("budget", "❌ No budget breakdown available.")
+                    city_selection = crew_output.get("city_selection", "No city selection found.")
+                    city_research = crew_output.get("city_research", "No city research found.")
+                    itinerary = crew_output.get("itinerary", "No itinerary generated.")
+                    budget_breakdown = crew_output.get("budget", "No budget breakdown available.")
 
                     st.subheader("Your AI-Generated Travel Plan")
 
@@ -120,7 +120,7 @@ def main():
                     with st.expander("Budget Breakdown"):
                         st.markdown(budget_breakdown)
 
-                    st.success("✅ Trip planning completed! Enjoy your journey!")
+                    st.success("Trip planning completed successfully.")
 
                 except Exception as e:
                     st.error(f"An error occurred while processing the results: {e}")
